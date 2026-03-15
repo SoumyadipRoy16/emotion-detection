@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+
+# Streamlit
+.streamlit/cache/
+.streamlit/secrets.toml
+
+# Database
+*.db
+data/
+
+# Logs
+logs/
+*.log
+
+# Temp files
+*.tmp
+*.temp
+.temp/
+tmp/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Misc
+.coverage
+htmlcov/
+dist/
+build/
+*.spec
+
+# Models (too large for git)
+assets/models/*.h5
+assets/models/*.pb
+assets/models/huggingface/
+**/.cache/huggingface/
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml

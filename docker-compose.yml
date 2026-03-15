@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  emotion-detection:
+    build: .
+    container_name: emotion-detection-system
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - /dev/video0:/dev/video0  # Docker requires host device mapping for camera
+    environment:
+      - DB_TYPE=sqlite
+      - LOG_LEVEL=INFO
+      - ENABLE_ANALYTICS=true
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    # For GPU support, uncomment:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Optional: PostgreSQL for production
+  postgres:
+    image: postgres:15-alpine
+    container_name: emotion-detection-db
+    environment:
+      POSTGRES_USER: emotion_user
+      POSTGRES_PASSWORD: secure_password
+      POSTGRES_DB: emotion_detection
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    profiles:
+      - with_postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: emotion-detection-network
